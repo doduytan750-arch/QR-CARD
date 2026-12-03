@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+import {readFile,stat} from 'node:fs/promises';
+import {test} from 'node:test';
+const html=await readFile('public/index.html','utf8');
+const vcard=await readFile('public/tan-do.vcf','utf8');
+test('personal contact only and correct customer install route',()=>{assert.match(html,/tel:\+84798356565/);assert.match(html,/079 835 6565/);assert.match(html,/https:\/\/zalo\.me\/0798356565/);assert.match(html,/tando-apk-release\.tando-release-vn\.workers\.dev\/v1\/apps\/customer\/install\.apk/);assert.doesNotMatch(html+vcard,/0396\s?080\s?168|0393\s?980\s?168|\/v1\/apps\/admin\/|<img[^>]+qr-code/i);assert.match(html,/aria-disabled="true"/);assert.match(vcard,/TEL;TYPE=CELL:\+84798356565/);assert.match(vcard,/BEGIN:VCARD/);assert.match(vcard,/END:VCARD/)});
+test('all local resources exist and no remote images or scripts',async()=>{for(const [,url] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)){assert.ok((await stat('public'+url)).isFile(),url)}assert.doesNotMatch(html,/<(?:img|script)[^>]+src="https?:/i);for(const name of ['hero','beverages','noodles','toppings']){const bytes=await readFile('public/images/'+name+'.jpg');assert.equal(bytes[0],255);assert.equal(bytes[1],216);assert.ok(bytes.length>10000)}const logo=await readFile('public/images/brand.webp');assert.equal(logo.toString('ascii',0,4),'RIFF');assert.equal(logo.toString('ascii',8,12),'WEBP');assert.equal(logo.readUInt32LE(4)+8,logo.length)});
+test('security policy and mobile metadata',async()=>{assert.match(html,/name="viewport"/);const headers=await readFile('public/_headers','utf8');assert.match(headers,/Content-Security-Policy/);assert.match(headers,/frame-ancestors 'none'/);assert.match(headers,/Content-Type: text\/vcard/)});
