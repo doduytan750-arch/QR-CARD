@@ -15,8 +15,8 @@ node --check scripts/deploy.mjs
 ```
 
 ## Production
-Cloudflare Workers Static Assets, tên `qr-card`, nhánh `main`. Thư mục public chỉ chứa tài nguyên công khai. Không dùng preview. Chạy sau CI/review sạch:
+Cloudflare Workers Static Assets, tên `qr-card-tando`, nhánh `main`. Thư mục public chỉ chứa tài nguyên công khai. Không dùng preview. Chạy sau CI/review sạch:
 ```sh
 node scripts/deploy.mjs
 ```
-Biến môi trường: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (Workers Scripts Write); không commit token. Có thể dùng Cloudflare Builds, production branch main, build command `node --test tests/site.test.mjs`, deploy command `node scripts/deploy.mjs`, tắt build nhánh khác. Tên miền dự kiến https://qr-card.tando-release-vn.workers.dev/.
+Biến môi trường: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` (Workers Scripts Write); không commit token. Có thể dùng Cloudflare Builds, production branch main, build command `node --test tests/site.test.mjs`, deploy command `node scripts/deploy.mjs`, tắt build nhánh khác. Tên miền dự kiến https://qr-card-tando.tando-release-vn.workers.dev/.
