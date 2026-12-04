@@ -3,7 +3,7 @@
 Danh thiếp điện tử mobile-first, website tĩnh độc lập với hệ thống Tân Đô. Chỉ dùng số cá nhân 079 835 6565. Không QR, hotline hay thông tin Admin.
 
 - Gọi điện, Zalo, lưu vCard, chia sẻ và chỉ đường.
-- Android: endpoint install.apk tự chọn APK Customer production mới nhất. iOS chỉ ghi sắp ra mắt.
+- Android: endpoint install.apk tự chọn APK Customer production mới nhất. iOS: mở Customer PWA tại https://tando-web-4kk.pages.dev/. Không trỏ vào API hay App Store.
 - Ảnh ngành hàng được sao chép từ ảnh minh họa Tân Đô hiện có; biểu trưng được cắt từ danh thiếp cung cấp.
 - Không database, không SDK và không thư viện frontend.
 
